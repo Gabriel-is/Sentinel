@@ -642,6 +642,9 @@ async function handleQuiz(
     };
   }
 
+  // Sanitize topic for PostgREST .or() filter strings (same rule as lookup/explain)
+  const safeTopic = (topic ?? "").replace(/[%_.*,()]/g, " ").trim();
+
   // Generate a new question based on type
   let question: { front: string; back: string; source_id: string; source_table: string } | null = null;
 
@@ -650,7 +653,7 @@ async function handleQuiz(
       .from("sentinel_glossary")
       .select("id, term, definition, source, category");
     const { data: terms } = topic
-      ? await query.or(`category.ilike.%${topic}%,term.ilike.%${topic}%`).limit(20)
+      ? await query.or(`category.ilike.%${safeTopic}%,term.ilike.%${safeTopic}%`).limit(20)
       : await query.limit(50);
     if (terms?.length) {
       const t = terms[Math.floor(Math.random() * terms.length)];
