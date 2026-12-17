@@ -612,7 +612,6 @@ Reads from `data/parsed/*.json` and writes `supabase/migrations/002_seed_data.sq
 
 ```
 sentinel/
-├── CLAUDE.md                         # Build spec and session instructions
 ├── README.md                         # This file
 ├── LICENSE                           # MIT
 ├── cli/
